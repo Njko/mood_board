@@ -22,6 +22,7 @@ python -m http.server 8000
 ## Architecture
 
 - **`index.html`** — Single-file app (~27KB) containing all HTML, CSS, and JavaScript. The JS defines a `NikoNiko` class that loads mood data, computes stats, and renders a 3-month calendar grid.
+- **`icons/`** — Icône du site (grille Niko Niko) : `favicon.svg` (source), `favicon-32.png` et `apple-touch-icon.png` (180 px, sans coins arrondis, iOS les arrondit lui-même), référencées dans le `<head>` de `index.html`.
 - **`ikigai.json`** — Current Ikigai, e.g. `{"aime": true, "doue": true, "besoin": false, "paye": true}`. No history: the file is simply overwritten (git keeps past versions).
 - **`moods/<année>.json`** — Data store for mood entries, one file per year (e.g. `moods/2026.json`). Each entry is keyed by `YYYY-MM-DD` with `value` (1-5), optional `reason` (emoji), and optional `vacation` (boolean). Entries are written one per line (compact JSON) to keep the file easy to scroll through by hand.
 
